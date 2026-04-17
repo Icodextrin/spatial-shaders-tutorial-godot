@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://lg3n8vkn5qi4"]
+
+[ext_resource type="Script" uid="uid://bdchdxfo0g8t3" path="res://scripts/spatial_shaders.gd" id="1_db346"]
+[ext_resource type="PackedScene" uid="uid://twg0tri4g6hr" path="res://scenes/camera_controller.tscn" id="1_p4cbf"]
+[ext_resource type="Shader" uid="uid://7uxwf6f4lqj2" path="res://shaders/spatial_shaders.gdshader" id="3_8xyx0"]
+[ext_resource type="Shader" uid="uid://butdlqay1wggb" path="res://shaders/texturing.gdshader" id="4_2nhy8"]
+[ext_resource type="Texture2D" uid="uid://dq50v6s4drwd1" path="res://icon.svg" id="5_lcdmc"]
+[ext_resource type="Shader" uid="uid://drj0nwihdfvdt" path="res://shaders/pbr.gdshader" id="6_lcdmc"]
+[ext_resource type="Shader" uid="uid://b3el5mowr6xu1" path="res://shaders/generated.gdshader" id="7_324du"]
+[ext_resource type="Shader" uid="uid://3swmtkl3qg4x" path="res://shaders/water.gdshader" id="8_pmqqv"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7jfiy"]
+
+[sub_resource type="Sky" id="Sky_joj37"]
+sky_material = SubResource("ProceduralSkyMaterial_7jfiy")
+
+[sub_resource type="Environment" id="Environment_b0d0y"]
+background_mode = 2
+sky = SubResource("Sky_joj37")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3ay5j"]
+render_priority = 0
+shader = ExtResource("3_8xyx0")
+shader_parameter/sphere_color = Color(0.624, 0.52, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_5gdlg"]
+material = SubResource("ShaderMaterial_3ay5j")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_324du"]
+render_priority = 0
+shader = ExtResource("4_2nhy8")
+shader_parameter/sphere_texture = ExtResource("5_lcdmc")
+shader_parameter/sphere_color = Color(1, 1, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_pmqqv"]
+material = SubResource("ShaderMaterial_324du")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pmqqv"]
+render_priority = 0
+shader = ExtResource("6_lcdmc")
+shader_parameter/roughness = 0.5000000074506
+shader_parameter/metallic = 0.0
+shader_parameter/color = Color(0.40832946, 0.40832946, 0.40832946, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_xpqp4"]
+material = SubResource("ShaderMaterial_pmqqv")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xpqp4"]
+render_priority = 0
+shader = ExtResource("7_324du")
+shader_parameter/color = Color(0.66427803, 0.3381618, 0.11410811, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_324du"]
+material = SubResource("ShaderMaterial_xpqp4")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xpqp4"]
+size = Vector2(10, 10)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wl0v6"]
+noise_type = 0
+frequency = 0.0118
+fractal_type = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_plbai"]
+noise = SubResource("FastNoiseLite_wl0v6")
+seamless = true
+as_normal_map = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1ott2"]
+frequency = 0.0567
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_o8cqm"]
+noise = SubResource("FastNoiseLite_1ott2")
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nt20k"]
+render_priority = 0
+shader = ExtResource("8_pmqqv")
+shader_parameter/color = Color(0.12686077, 0.41486928, 0.49741745, 1)
+shader_parameter/roughness = 0.0
+shader_parameter/normal_map = SubResource("NoiseTexture2D_plbai")
+shader_parameter/normal_map2 = SubResource("NoiseTexture2D_o8cqm")
+shader_parameter/direction1 = Vector2(1, 0)
+shader_parameter/direction2 = Vector2(0, 1)
+shader_parameter/scroll_speed1 = 0.01999999955296
+shader_parameter/scroll_speed2 = 0.0
+
+[node name="SpatialShaders" type="Node3D" unique_id=1199744644]
+script = ExtResource("1_db346")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1730217304]
+environment = SubResource("Environment_b0d0y")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1247151838]
+transform = Transform3D(0.80536, 0.463107, -0.370038, 0, 0.624234, 0.781237, 0.592787, -0.629177, 0.502733, 0, 3.69932, 0)
+
+[node name="CameraController" parent="." unique_id=970177122 instance=ExtResource("1_p4cbf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.383657)
+
+[node name="RandomAlbedo" type="MeshInstance3D" parent="." unique_id=825236623]
+mesh = SubResource("SphereMesh_5gdlg")
+
+[node name="Texturing" type="MeshInstance3D" parent="." unique_id=1256070551]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.1222577, 0, 0)
+mesh = SubResource("SphereMesh_pmqqv")
+
+[node name="PBR" type="MeshInstance3D" parent="." unique_id=1542890497]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.056895256, 1.1275692, 0)
+mesh = SubResource("SphereMesh_xpqp4")
+
+[node name="WIBBLE" type="MeshInstance3D" parent="." unique_id=1122876822]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.2574742, 1.1275692, 0)
+mesh = SubResource("SphereMesh_324du")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=571662245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1881468, -1.2539573, -0.8632753)
+mesh = SubResource("PlaneMesh_xpqp4")
+surface_material_override/0 = SubResource("ShaderMaterial_nt20k")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=491831074]
+transform = Transform3D(1, 0, 0, 0, -0.15607253, 0.98774564, 0, -0.98774564, -0.15607253, 3.7602525, -0.10287827, -0.8671427)
+omni_range = 5.4250946
